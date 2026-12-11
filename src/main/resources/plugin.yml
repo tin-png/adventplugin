@@ -1,0 +1,18 @@
+name: AtlasAdvent
+version: 1.0.0
+main: de.atlas.advent.AtlasAdvent
+api-version: '26.1'
+author: Atlas
+description: Weihnachts-Event für den Atlas-Server - Adventskalender, Grinch-Boss, Zuckerstange und Schnee.
+commands:
+  advent:
+    description: Öffnet den Atlas-Adventskalender
+    usage: /advent
+    aliases: [adventskalender]
+  grinch:
+    description: Grinch-Boss verwalten (Admin)
+    usage: /grinch <start|stop|setspawn|status>
+permissions:
+  atlasadvent.admin:
+    description: Admin-Befehle des Weihnachts-Events
+    default: op

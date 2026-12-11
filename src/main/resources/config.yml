@@ -1,0 +1,184 @@
+# AtlasAdvent - Konfiguration
+# Texte nutzen MiniMessage, z. B. <green>Text</green>. Nach Änderungen: /advent reload
+
+event:
+  year: 2026
+  timezone: "Europe/Berlin"
+  start: "2026-12-01"   # ab hier läuft das Event (Begrüßung, Atmosphäre, Türchen)
+  end: "2026-12-26"     # letzter Eventtag (einschließlich). Danach: kein Schnee, kein Grinch, keine Türchen
+
+buff-hours: 12          # Wie lange der Türchen-Buff hält
+
+snow:
+  start: "2026-12-24"   # ab diesem Tag schneit es überall (bis event.end)
+  particles-per-pulse: 40   # Schneeflocken pro Spieler alle 0,5 s - bei Lag verringern
+
+spawn-snow:
+  enabled: true         # leichter Schnee rund um den Weltspawn vor dem 24.
+  radius: 48
+
+ambient:
+  interval-minutes: 6   # Stimmungs-Nachricht + Glöckchen (0 = aus, Neustart nötig)
+  messages:
+    - "<red>Ho ho ho! <green>Der Advent ist da."
+    - "<gold>Hörst du die Glöckchen klingeln?"
+    - "<white>Es riecht nach Lebkuchen und Zimt ..."
+    - "<aqua>Hast du heute schon dein Türchen geöffnet? <gray>(/advent)"
+    - "<green>Frohe Weihnachten, Atlas!"
+
+grinch:
+  first-day: 12          # Grinch kommt täglich von diesem Dezembertag ...
+  last-day: 24           # ... bis zu diesem
+  auto-times: ["19:30"]  # Uhrzeiten (HH:mm), zu denen er automatisch auftaucht
+  min-players: 1
+  health: 600
+  damage: 8
+  speed: 0.28
+  scale: 1.7
+  presents: 10                 # So viele Geschenke kann er stehlen, bevor er gewinnt
+  steal-interval-seconds: 25   # Alle X Sekunden klaut er ein Geschenk
+  max-seconds: 600             # Spätestens dann haut er ab
+  rewards: ["DIAMOND:3", "COOKIE:16", "GOLDEN_APPLE:2"]   # für jeden, der mitgekämpft hat
+  reward-per-saved-present: "EMERALD:1"                   # zusätzlich pro gerettetem Geschenk
+  reward-xp: 300
+  quotes:
+    - "<green>Der Grinch: <white>Ha! Dieses Geschenk gehört jetzt MIR!"
+    - "<green>Der Grinch: <white>Zu laut! Zu bunt! Zu fröhlich!"
+    - "<green>Der Grinch: <white>Weihnachten ist Quatsch - und die Geschenke sind meins!"
+    - "<green>Der Grinch: <white>Noch ein Päckchen weniger für euch!"
+
+items:
+  lebkuchen-herz:
+    material: COOKIE
+    item-model: ""        # optional: Item-Model aus eurem Resource Pack, z. B. "atlas:lebkuchen_herz"
+  gluehwein:
+    material: HONEY_BOTTLE
+    item-model: ""
+    nausea: true          # kurzes Schwindelgefühl zu viel Glühwein
+  rentier-gloeckchen:
+    material: BELL
+    item-model: ""
+    cooldown-seconds: 60
+    speed-seconds: 20
+  zuckerstange:
+    material: STICK
+    item-model: ""        # mit Resource Pack: eigene Zuckerstangen-Textur
+    bonus-damage: 5.0
+    freeze-seconds: 6
+    knockback: 1.1
+    pvp: false            # true = Effekte wirken auch auf Spieler
+    quotes:
+      - "<red>Ho ho ho! <white>Zuckerschock!"
+      - "<aqua>Eiskalt erwischt!"
+      - "<gold>Süßes oder Saures? Heute: Saures!"
+      - "<white>Schmeckt nach Niederlage!"
+
+# Belohnungen der 24 Türchen
+# items:  normale Items "MATERIAL:Anzahl"
+# custom: besondere Items "id:Anzahl" (lebkuchen-herz, gluehwein, rentier-gloeckchen, zuckerstange)
+# buff:   Effekt (Minecraft-ID), buff-name: Anzeigename, amplifier: 0 = Stufe I
+doors:
+  1:
+    buff: speed
+    buff-name: "Tempo"
+    items: ["COOKIE:8", "SNOWBALL:16"]
+  2:
+    buff: haste
+    buff-name: "Eifer"
+    items: ["GOLDEN_CARROT:8", "EXPERIENCE_BOTTLE:4"]
+  3:
+    buff: night_vision
+    buff-name: "Nachtsicht"
+    items: ["LANTERN:2", "COOKIE:6"]
+  4:
+    buff: jump_boost
+    buff-name: "Sprungkraft"
+    items: ["SWEET_BERRIES:12", "FIREWORK_ROCKET:8"]
+  5:
+    buff: regeneration
+    buff-name: "Erholung"
+    items: ["PUMPKIN_PIE:6", "EXPERIENCE_BOTTLE:5"]
+  6:
+    buff: resistance
+    buff-name: "Nikolaus-Schutz"
+    items: ["EMERALD:3"]
+    custom: ["lebkuchen-herz:3"]
+  7:
+    buff: water_breathing
+    buff-name: "Wasseratem"
+    items: ["COOKED_SALMON:10", "COAL:1"]
+  8:
+    buff: luck
+    buff-name: "Glück"
+    items: ["GOLD_INGOT:6", "LAPIS_LAZULI:12"]
+  9:
+    buff: strength
+    buff-name: "Kraft"
+    items: ["COOKED_BEEF:12", "IRON_INGOT:8"]
+  10:
+    buff: fire_resistance
+    buff-name: "Feuerschutz"
+    items: ["CAKE:1", "COOKIE:6"]
+  11:
+    buff: slow_falling
+    buff-name: "Federfall"
+    items: ["SPRUCE_SAPLING:4", "BONE_MEAL:12"]
+  12:
+    buff: dolphins_grace
+    buff-name: "Delfinschwimmer"
+    items: ["EMERALD:4"]
+    custom: ["gluehwein:2"]
+  13:
+    buff: health_boost
+    buff-name: "Extra-Herzen"
+    items: ["GOLDEN_APPLE:1", "COOKIE:8"]
+  14:
+    buff: haste
+    amplifier: 1
+    buff-name: "Eifer II"
+    items: ["DIAMOND:2", "EXPERIENCE_BOTTLE:6"]
+  15:
+    buff: absorption
+    buff-name: "Schutzschild"
+    items: ["SHIELD:1", "COOKIE:6"]
+  16:
+    buff: jump_boost
+    amplifier: 1
+    buff-name: "Hüpfer"
+    items: ["FIREWORK_ROCKET:16", "SLIME_BALL:6"]
+  17:
+    buff: night_vision
+    buff-name: "Nachtsicht"
+    items: ["GLOW_BERRIES:10", "RED_CANDLE:4"]
+  18:
+    buff: strength
+    buff-name: "Kraft"
+    items: ["COOKED_MUTTON:12", "GOLD_INGOT:8"]
+  19:
+    buff: speed
+    buff-name: "Tempo"
+    items: ["ENDER_PEARL:2", "COOKIE:8"]
+  20:
+    buff: speed
+    amplifier: 1
+    buff-name: "Rentier-Tempo"
+    items: ["GOLDEN_CARROT:12"]
+    custom: ["rentier-gloeckchen:1"]
+  21:
+    buff: luck
+    buff-name: "Glück"
+    items: ["EMERALD:6", "DIAMOND:2"]
+  22:
+    buff: resistance
+    buff-name: "Schutz"
+    items: ["GOLDEN_APPLE:2", "EXPERIENCE_BOTTLE:8"]
+  23:
+    buff: regeneration
+    amplifier: 1
+    buff-name: "Erholung II"
+    items: ["CAKE:1", "DIAMOND:3"]
+  24:
+    buff: strength
+    buff-name: "Weihnachtskraft"
+    items: ["DIAMOND:4", "EMERALD:8", "COOKIE:12"]
+    custom: ["zuckerstange:1"]
